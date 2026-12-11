@@ -4,7 +4,7 @@
     "id": "ylishi-fba-us-2027",
     "name": "Amazon US FBA Fee Rates 2027",
     "description": "Amazon US Fulfillment by Amazon (FBA) fee schedule announced 2026-11-05, effective 2027-01-15. Separate file from fba-us-2026.json ON PURPOSE: the 2027 card re-prices by BOTH weight rung and price band ($10/$50 cut-offs), restructures bulky into 4 tiers and oversized into 6 tiers, and narrows Low-Price FBA eligibility. The 2026 file is a flat base_fee per tier and must NOT be mutated to hold this shape.",
-    "version": "2027.11.17",
+    "version": "2027.12.11",
     "effective_dates": {
       "rate_card": "2027-01-15",
       "low_inventory_level_fee": "2027-02-01",
@@ -23,7 +23,7 @@
       "inbound_placement_regions": "2027-01-15 (regions 3 -> 2; rates unchanged)",
       "note": "2027-01-15 is both the last day of the 2026-27 peak window and the first day of this card - every caller must pass a ship date."
     },
-    "last_verified": "2026-11-17",
+    "last_verified": "2026-12-11",
     "verified_by": "Browser-rendered scrape of the official help page (the page is JS-rendered; curl returns a 171 KB shell with no rates). Every number in rates.fulfillment_fees_standard and rates.fulfillment_fees_standard_apparel was compared cell-by-cell against the page: 21/21 standard rows x 3 price bands x 2 cards, zero mismatches.",
     "publisher": {
       "name": "ylishi.tools",
@@ -60,7 +60,7 @@
       "url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Data: ylishi.tools (https://ylishi.tools/annual-fba-report/), CC BY 4.0"
     },
-    "how_to_cite": "ylishi.tools, \"Amazon US FBA Fee Rates 2027\" (dataset v2027.11.17, verified 2026-11-17), https://ylishi.tools/rates/fba-us-2027.json, CC BY 4.0",
+    "how_to_cite": "ylishi.tools, \"Amazon US FBA Fee Rates 2027\" (dataset v2027.12.11, verified 2026-12-11), https://ylishi.tools/rates/fba-us-2027.json, CC BY 4.0",
     "coverage": {
       "marketplace": "amazon.com (US)",
       "currency": "USD",
@@ -87,7 +87,8 @@
       "prior_card": "https://ylishi.tools/rates/fba-us-2026.json"
     },
     "note_v2027_11_2": "Cross-checked against the full official page table (all 8 tables) and against the three worked examples on the page: 21/21 non-apparel rows, 21/21 apparel rows and 10/10 bulky-oversized rows match cell-for-cell; the worked examples additionally pin the excess-weight rounding rule to ceil-to-whole-pound.",
-    "next_review_due": "2027-01-15"
+    "note_v2027_12_11": "2026-12-10 Amazon correction applied. Large oversize: the Nov 5 announcement misprinted the overage base as 51 lb (it is 71 lb) and listed $0.68/lb (it is $0.72); 37.97/38.75 became 37.96/38.74, and the dangerous-goods oversized row 45.21/45.99 became 45.20/45.98. Small and medium oversize: the tier prices in this file are the 2027-01-15..2027-02-16 stage; the 2027-02-17 stage is given per tier in staged_pricing (absent = single stage). Handling fees were re-verified against the official 2027 flat/protruding tables and are unchanged.",
+      "next_review_due": "2027-01-15"
   },
   "rates": {
     "fuel_surcharge_on_fulfillment": {
@@ -585,6 +586,21 @@
           "rounding": "excess weight is rounded UP to the next whole pound (ceil). Verified against all three official worked examples on the page: 7.90 lb -> 7 lb over, 46.23 lb -> 46 lb over, 65.47 lb -> 15 lb over.",
           "base_included_lb": 1
         },
+        "staged_pricing": {
+          "note": "2026-12-10 correction: the prices above apply 2027-01-15 to 2027-02-16. From 2027-02-17 this second stage applies (official 2027 non-peak oversized table, A/B split confirmed on the help page).",
+          "from": "2027-02-17",
+          "price_lt_10_usd": 29.97,
+          "price_10_50_usd": 30.75,
+          "price_gt_50_usd": 30.75,
+          "overage": {
+            "per_usd": 0.05,
+            "start_lb": 1,
+            "unit": "磅",
+            "unit_oz": 16,
+            "rounding": "ceil to whole pound (same rule as the base stage)",
+            "base_included_lb": 1
+          }
+        },
         "dimension_thresholds": null,
         "dimension_thresholds_source": "https://sellercentral.amazon.com/help/hub/reference/external/GG5KW835AHDJCH8W",
         "pending": "DIMENSION THRESHOLDS NOT SOURCED — the 2027 card splits bulky into 4 tiers and oversized into 6 tiers, selected by longest side / length + girth, not by weight. Until those cut-offs are read from GG5KW835AHDJCH8W, a weight-only quote cannot choose the right tier. Fees below ARE official for 2027-01-15."
@@ -604,6 +620,21 @@
           "rounding": "excess weight is rounded UP to the next whole pound (ceil). Verified against all three official worked examples on the page: 7.90 lb -> 7 lb over, 46.23 lb -> 46 lb over, 65.47 lb -> 15 lb over.",
           "base_included_lb": 51
         },
+        "staged_pricing": {
+          "note": "2026-12-10 correction: the prices above apply 2027-01-15 to 2027-02-16. From 2027-02-17 this second stage applies (official 2027 non-peak oversized table, A/B split confirmed on the help page).",
+          "from": "2027-02-17",
+          "price_lt_10_usd": 32.44,
+          "price_10_50_usd": 33.21,
+          "price_gt_50_usd": 33.21,
+          "overage": {
+            "per_usd": 0.29,
+            "start_lb": 51,
+            "unit": "磅",
+            "unit_oz": 16,
+            "rounding": "ceil to whole pound (same rule as the base stage)",
+            "base_included_lb": 51
+          }
+        },
         "dimension_thresholds": null,
         "dimension_thresholds_source": "https://sellercentral.amazon.com/help/hub/reference/external/GG5KW835AHDJCH8W",
         "pending": "DIMENSION THRESHOLDS NOT SOURCED — the 2027 card splits bulky into 4 tiers and oversized into 6 tiers, selected by longest side / length + girth, not by weight. Until those cut-offs are read from GG5KW835AHDJCH8W, a weight-only quote cannot choose the right tier. Fees below ARE official for 2027-01-15."
@@ -612,16 +643,16 @@
         "tier_key": "xl_large",
         "size_tier_zh": "大型超大件",
         "weight_band_zh": "0 至 150 磅",
-        "price_lt_10_usd": 37.97,
-        "price_10_50_usd": 38.75,
-        "price_gt_50_usd": 38.75,
+        "price_lt_10_usd": 37.96,
+        "price_10_50_usd": 38.74,
+        "price_gt_50_usd": 38.74,
         "overage": {
-          "per_usd": 0.68,
-          "start_lb": 51,
+          "per_usd": 0.72,
+          "start_lb": 71,
           "unit": "磅",
           "unit_oz": 16,
           "rounding": "excess weight is rounded UP to the next whole pound (ceil). Verified against all three official worked examples on the page: 7.90 lb -> 7 lb over, 46.23 lb -> 46 lb over, 65.47 lb -> 15 lb over.",
-          "base_included_lb": 51
+          "base_included_lb": 71
         },
         "dimension_thresholds": null,
         "dimension_thresholds_source": "https://sellercentral.amazon.com/help/hub/reference/external/GG5KW835AHDJCH8W",
@@ -859,6 +890,21 @@
           "unit": "磅",
           "unit_oz": 16,
           "rounding": "ceil to whole pound"
+        },
+        "staged_pricing": {
+          "note": "2026-12-10 correction: the prices above apply 2027-01-15 to 2027-02-16. From 2027-02-17 this second stage applies (official 2027 non-peak oversized table, A/B split confirmed on the help page).",
+          "from": "2027-02-17",
+          "price_lt_10_usd": 32.21,
+          "price_10_50_usd": 32.90,
+          "price_gt_50_usd": 32.90,
+          "overage": {
+            "per_usd": 0.05,
+            "start_lb": 1,
+            "unit": "磅",
+            "unit_oz": 16,
+            "rounding": "ceil to whole pound (same rule as the base stage)",
+            "base_included_lb": 1
+          }
         }
       },
       {
@@ -875,6 +921,21 @@
           "unit": "磅",
           "unit_oz": 16,
           "rounding": "ceil to whole pound"
+        },
+        "staged_pricing": {
+          "note": "2026-12-10 correction: the prices above apply 2027-01-15 to 2027-02-16. From 2027-02-17 this second stage applies (official 2027 non-peak oversized table, A/B split confirmed on the help page).",
+          "from": "2027-02-17",
+          "price_lt_10_usd": 35.70,
+          "price_10_50_usd": 36.47,
+          "price_gt_50_usd": 36.47,
+          "overage": {
+            "per_usd": 0.29,
+            "start_lb": 51,
+            "unit": "磅",
+            "unit_oz": 16,
+            "rounding": "ceil to whole pound (same rule as the base stage)",
+            "base_included_lb": 51
+          }
         }
       },
       {
@@ -882,12 +943,12 @@
         "size_tier_zh": "大型超大件",
         "official_row_label_as_published": "大号大件",
         "label_note": "The official dangerous-goods table repeats 小号大件/中号大件/大号大件 for rows 5-7. Mapped to 小型超大件/中型超大件/大型超大件 by price level and by matching the non-hazardous table structure. This is our mapping, not the official label.",
-        "price_lt_10_usd": 45.21,
-        "price_10_50_usd": 45.99,
-        "price_gt_50_usd": 45.99,
+        "price_lt_10_usd": 45.20,
+        "price_10_50_usd": 45.98,
+        "price_gt_50_usd": 45.98,
         "overage": {
-          "per_usd": 0.68,
-          "start_lb": 51,
+          "per_usd": 0.72,
+          "start_lb": 71,
           "unit": "磅",
           "unit_oz": 16,
           "rounding": "ceil to whole pound"
